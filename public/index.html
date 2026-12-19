@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#F1EFF8">
+  <meta name="description" content="Text-only random chat with one stranger. No sign-up.">
+  <title>অচেনা আড্ডা</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="bar">
+      <a class="brand" id="brand" href="/"></a>
+      <button type="button" class="ghost" id="langBtn"></button>
+    </header>
+
+    <main id="home" class="home">
+      <div class="hero">
+        <h1 data-i18n="headline"></h1>
+        <p class="lede" data-i18n="sub"></p>
+        <div class="cta">
+          <button type="button" class="primary" id="startBtn" data-i18n="start"></button>
+          <p class="online" id="onlineNow" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="demo" aria-hidden="true">
+        <p class="bubble them" data-i18n="demoThem"></p>
+        <p class="bubble me" data-i18n="demoMe"></p>
+      </div>
+
+      <p class="fineprint" data-i18n="fine"></p>
+    </main>
+
+    <section id="chat" class="chat" hidden>
+      <div class="chat-head">
+        <p id="status" class="status" role="status"></p>
+        <div class="chat-actions">
+          <button type="button" class="ghost" id="nextBtn"></button>
+          <button type="button" class="ghost danger" id="endBtn"></button>
+        </div>
+      </div>
+
+      <ol id="log" class="log" role="log" aria-live="polite"></ol>
+      <p id="typing" class="typing" aria-live="polite"></p>
+
+      <div id="after" class="after" hidden>
+        <button type="button" class="primary" id="againBtn"></button>
+        <button type="button" class="ghost" id="homeBtn" data-i18n="home"></button>
+      </div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <input id="input" type="text" maxlength="500" enterkeyhint="send" aria-labelledby="sendBtn">
+        <button type="submit" class="primary" id="sendBtn" data-i18n="send"></button>
+      </form>
+    </section>
+  </div>
+
+  <dialog id="rules" aria-labelledby="rulesTitle">
+    <div class="rules">
+      <h2 id="rulesTitle" data-i18n="rulesTitle"></h2>
+      <ul>
+        <li data-i18n="rule1"></li>
+        <li data-i18n="rule2"></li>
+        <li data-i18n="rule3"></li>
+      </ul>
+      <label class="check">
+        <input type="checkbox" id="ageOk">
+        <span data-i18n="ageLabel"></span>
+      </label>
+      <div class="rules-actions">
+        <button type="button" class="ghost" id="rulesCancel" data-i18n="cancel"></button>
+        <button type="button" class="primary" id="rulesAgree" data-i18n="agree" disabled></button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
